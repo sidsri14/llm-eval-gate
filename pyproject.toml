@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-eval-gate"
+version = "0.1.0"
+description = "CI-ready evaluation regression gates for LLM prompts and models"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+llm-eval-gate = "llm_eval_gate.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["llm_eval_gate*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

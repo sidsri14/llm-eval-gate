@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Run example evaluation gate
+        run: python -m llm_eval_gate --suite examples/support_suite.jsonl --provider mock --model mock-model --mock-responses examples/mock_responses.json --prices examples/prices.json --gates examples/gates.json --out report.json --markdown report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: |
+            report.json
+            report.md

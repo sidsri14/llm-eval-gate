@@ -1,0 +1,6 @@
+{
+  "mock-model": {
+    "input_per_million": 0.5,
+    "output_per_million": 1.5
+  }
+}

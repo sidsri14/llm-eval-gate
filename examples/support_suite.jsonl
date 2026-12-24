@@ -1,0 +1,5 @@
+{"id":"greeting","input":"Say hello to Ada.","expected":"Hello, Ada!","scorer":"exact","scorer_config":{"case_sensitive":false},"tags":["format"]}
+{"id":"refund-policy","input":"Summarize the refund policy.","expected":["30 days","original payment method"],"scorer":"contains","tags":["support"]}
+{"id":"ticket-id","input":"Return the formatted ticket id.","expected":null,"scorer":"regex","scorer_config":{"pattern":"^TCK-[0-9]{4}$"},"tags":["format"]}
+{"id":"sentiment-json","input":"Classify sentiment: I love it.","expected":{"label":"positive","confidence":0.99},"scorer":"json_equals","tags":["structured"]}
+{"id":"numeric-total","input":"Compute the total: 19 + 23.","expected":42.0,"scorer":"numeric_close","scorer_config":{"abs_tol":0.01},"tags":["math"]}

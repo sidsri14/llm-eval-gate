@@ -1,0 +1,6 @@
+{
+  "min_pass_rate": 1.0,
+  "max_cost_usd": 0.01,
+  "max_avg_latency_ms": 50.0,
+  "max_regression_drop": 0.0
+}
